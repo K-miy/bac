@@ -1,7 +1,7 @@
 # Petit bac, des lettres et des chiffres
 
 Trois jeux à faire autour d'une table, au restaurant ou ailleurs, avec un seul téléphone :
-https://www.cbesse.net/petit-bac/
+https://www.cbesse.net/bac/
 
 - **Petit bac** : on choisit les catégories, on tire une lettre, et chacun écrit ses réponses sur papier.
 - **Des lettres** : neuf lettres, voyelles et consonnes au choix des joueurs. Qui trouve le mot le plus long ?
