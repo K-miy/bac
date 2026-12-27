@@ -77,13 +77,16 @@ export function faisable(mot, lettres) {
   });
 }
 
-/** Les mots les plus longs, dans l'ordre du lexique (les plus courants d'abord). */
-export function meilleursMots(lexique, lettres) {
-  let longueur = 0, trouves = [];
+/**
+ * Tous les mots possibles, groupés par longueur, du plus long au plus court : [[9, [...]], [8, [...]]]
+ * Dans chaque groupe, l'ordre est celui du lexique (les plus courants d'abord).
+ */
+export function motsPossibles(lexique, lettres) {
+  const groupes = new Map();
   for (const mot of lexique) {
-    if (mot.length < longueur || mot.length > lettres.length || !faisable(mot, lettres)) continue;
-    if (mot.length > longueur) { longueur = mot.length; trouves = []; }
-    trouves.push(mot);
+    if (mot.length > lettres.length || !faisable(mot, lettres)) continue;
+    if (!groupes.has(mot.length)) groupes.set(mot.length, []);
+    groupes.get(mot.length).push(mot);
   }
-  return trouves;
+  return [...groupes].sort((a, b) => b[0] - a[0]);
 }

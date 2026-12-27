@@ -1,12 +1,12 @@
 // Garde le jeu sur l'appareil pour qu'il marche sans réseau.
-// À chaque mise à jour : augmenter VERSION, et le ?v= dans index.html (même numéro).
-const VERSION = 1;
+// À chaque mise à jour : augmenter VERSION, et les ?v= dans index.html et jeu.js (même numéro).
+const VERSION = 2;
 const CACHE = `petit-bac-v${VERSION}`;
 const FICHIERS = [
   "./",
   `style.css?v=${VERSION}`,
   `jeu.js?v=${VERSION}`,
-  "solveur.js",
+  `solveur.js?v=${VERSION}`,
   "donnees/idees.json",
   "donnees/lexique.txt",
   "polices/baloo2.woff2",
