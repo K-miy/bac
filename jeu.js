@@ -1,4 +1,4 @@
-import { resoudreChiffres, faisable, meilleursMots, sansAccent } from "./solveur.js";
+import { resoudreChiffres, faisable, motsPossibles, sansAccent } from "./solveur.js?v=2";
 
 const $ = (id) => document.getElementById(id);
 const hasard = (n) => Math.floor(Math.random() * n);
@@ -160,11 +160,11 @@ function jetons(valeurs) {
   }));
 }
 
-function gagnants() {
+function gagnants(regle) {
   if (!reglages.joueurs.length) return [];
   return [el("div", { className: "categorie" },
     el("h2", {}, "Qui gagne la manche ?"),
-    el("p", {}, "Touche un nom : 5 points, ou 10 si c'est aussi bien que la solution."),
+    el("p", {}, regle),
     jetons([0, 5, 10]))];
 }
 
@@ -364,19 +364,22 @@ function corrigerLettres(tirage) {
   const voir = bouton("Voir la solution", async () => {
     try {
       const tous = await chargerLexique();
-      const mots = meilleursMots(tous.keys(), tirage);
-      solution.replaceChildren(...mots.length
-        ? [el("p", { className: "centre" }, `${mots[0].length} lettres, on ne peut pas faire plus long :`),
-          el("p", { className: "mots" }, mots.slice(0, 4).map((m) => tous.get(m)).join(", ")),
-          ...mots.length > 4 ? [el("p", { className: "centre" }, `et ${mots.length - 4} autre${mots.length > 5 ? "s" : ""}`)] : []]
+      const [meilleurs, ...plusCourts] = motsPossibles(tous.keys(), tirage);
+      const liste = (mots, max) => mots.slice(0, max).map((m) => tous.get(m)).join(", ");
+      solution.replaceChildren(...meilleurs
+        ? [el("p", { className: "centre" }, `${meilleurs[0]} lettres, on ne peut pas faire plus long :`),
+          el("p", { className: "mots" }, liste(meilleurs[1], 4)),
+          el("ul", { className: "plus-courts" }, ...plusCourts.slice(0, 4).map(([n, mots]) =>
+            el("li", {}, el("b", {}, `${n} lettres : `), liste(mots, 5))))]
         : [el("p", { className: "centre" }, "Aucun mot possible avec ces lettres !")]);
       voir.hidden = true;
     } catch { verdict.textContent = manqueLexique; }
   }, "gros");
 
   afficher("Des lettres",
-    el("p", { className: "centre" }, "On compare ! Un doute sur un mot ? Vérifie-le."),
-    verifier, verdict, solution, rangee(voir), ...gagnants(),
+    el("p", { className: "centre" }, "On compare ! Le mot le plus long de la table gagne. Un doute ? Vérifie-le."),
+    verifier, verdict, solution, rangee(voir),
+    ...gagnants("Touche le nom de qui a le mot le plus long : 5 points, ou 10 si on ne pouvait pas faire plus long."),
     rangee(bouton("Nouveau tirage", preparerLettres)));
 }
 
@@ -415,7 +418,8 @@ function corrigerChiffres(nombres, objectif) {
   }, "gros");
   afficher("Des chiffres",
     el("p", { className: "centre" }, `Objectif : ${objectif}, avec ${nombres.join(", ")}. Qui est le plus près ? Montrez vos calculs !`),
-    solution, rangee(voir), ...gagnants(),
+    solution, rangee(voir),
+    ...gagnants("Touche le nom de qui est le plus près : 5 points, ou 10 si on ne pouvait pas faire mieux."),
     rangee(bouton("Nouveau tirage", preparerChiffres)));
 }
 

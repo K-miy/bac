@@ -20,13 +20,13 @@ Site statique, sans dépendance ni étape de construction. Pour l'essayer en loc
 - `solveur.js` : les deux moteurs. Celui des chiffres essaie toutes les opérations possibles ;
   les tests le comparent à une force brute écrite autrement.
 - `donnees/lexique.txt` : 159 000 mots de 3 à 9 lettres, conjugaisons et pluriels compris.
-  Les plus courants sont en premier : ce sont eux que la solution montre d'abord. Les mots grossiers sont retirés.
+  Les plus courants sont en premier : ce sont eux que la solution montre d'abord, avec des mots plus courts en dessous. Les mots grossiers sont retirés.
 - `donnees/idees.json` : des exemples de réponses au petit bac, par catégorie et par lettre.
   Ce ne sont que des idées : une bonne réponse peut ne pas y être, c'est la table qui juge.
 
 ## Publier une modification
 
-Augmenter `VERSION` dans `sw.js` et les `?v=` dans `index.html` (le même numéro).
+Augmenter `VERSION` dans `sw.js` et les `?v=` dans `index.html` et `jeu.js` (le même numéro).
 Sans ça, les appareils qui ont déjà le jeu gardent l'ancienne version.
 
 ## Crédits

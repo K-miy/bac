@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { resoudreChiffres, faisable, meilleursMots, sansAccent } from "./solveur.js";
+import { resoudreChiffres, faisable, motsPossibles, sansAccent } from "./solveur.js";
 
 const lexique = readFileSync(new URL("donnees/lexique.txt", import.meta.url), "utf8").trim().split("\n").map(sansAccent);
 const hasard = (n) => Math.floor(Math.random() * n);
@@ -51,11 +51,12 @@ test("lettres : chaque lettre sert une seule fois", () => {
   assert(!faisable("assis", [..."asixyzebc"]));
 });
 
-test("lettres : rien de plus long n'est possible", () => {
-  assert.deepEqual(meilleursMots(lexique, [..."uaesviasx"]), ["vaisseaux"]);
+test("lettres : les mots possibles, du plus long au plus court", () => {
+  assert.deepEqual(motsPossibles(lexique, [..."uaesviasx"])[0], [9, ["vaisseaux"]]);
   const tirage = [..."rtaeuinsl"];
-  const mots = meilleursMots(lexique, tirage);
-  assert(mots.length > 0);
-  assert(!lexique.some((m) => m.length > mots[0].length && faisable(m, tirage)));
-  assert.deepEqual(meilleursMots(lexique, [..."bcdfghjkl"]), []);
+  const groupes = motsPossibles(lexique, tirage);
+  assert(!lexique.some((m) => m.length > groupes[0][0] && faisable(m, tirage)));
+  for (const [n, mots] of groupes) assert(mots.length && mots.every((m) => m.length === n && faisable(m, tirage)));
+  assert(groupes.every(([n], i) => !i || n < groupes[i - 1][0]));
+  assert.deepEqual(motsPossibles(lexique, [..."bcdfghjkl"]), []);
 });

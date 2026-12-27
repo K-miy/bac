@@ -134,6 +134,8 @@ label.case input { width: 1.4rem; height: 1.4rem; accent-color: var(--bleu); }
 .jetons .marque { background: var(--basilic); border-color: var(--basilic); color: #fff; }
 .en-jeu { columns: 2; padding: 0; list-style: none; font-size: 1.2rem; }
 .solution { padding: 0; list-style: none; text-align: center; font-size: 1.35rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.plus-courts { margin-top: .7rem; padding: 0; list-style: none; }
+.plus-courts li + li { margin-top: .3rem; }
 .mots { text-align: center; font-size: 1.5rem; font-weight: 800; color: var(--tomate); text-wrap: balance; }
 
 @media (min-width: 700px) {
