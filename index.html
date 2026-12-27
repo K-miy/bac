@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#173a8c">
+<meta name="description" content="Petit bac, Des lettres et Des chiffres : trois jeux à faire autour d'une table, avec un seul téléphone.">
+<title>Petit bac</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icones/icone-180.png">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="preload" href="polices/baloo2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header>
+  <h1 id="titre">Petit bac</h1>
+  <button id="menu" type="button" hidden>Menu</button>
+</header>
+
+<div id="table">
+  <svg id="bol" viewBox="0 0 400 400" role="img" aria-label="Bol de soupe">
+    <circle class="assiette" cx="200" cy="200" r="192"/>
+    <circle class="rebord" cx="200" cy="200" r="174"/>
+    <circle id="chrono" cx="200" cy="200" r="174" pathLength="100" transform="rotate(-90 200 200)"/>
+    <circle class="soupe" cx="200" cy="200" r="152"/>
+    <path class="reflet" d="M88 168A118 118 0 0 1 150 93"/>
+    <g id="pates"></g>
+  </svg>
+</div>
+
+<main id="panneau"></main>
+
+<script src="jeu.js?v=1" type="module"></script>
+</body>
+</html>

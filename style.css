@@ -1,0 +1,152 @@
+@font-face {
+  font-family: "Baloo 2";
+  src: url(polices/baloo2.woff2) format("woff2");
+  font-weight: 500 800;
+  font-display: swap;
+}
+
+:root {
+  --bleu: #173a8c;
+  --tomate: #cf2f1b;
+  --pate: #ffdf70;
+  --pate-bord: #a85d00;
+  --basilic: #1f7a3d;
+  --creux: #e9eefb;
+}
+
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+
+/* La nappe : des carreaux vichy bleus */
+body {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  color: var(--bleu);
+  font: 600 1.125rem/1.35 "Baloo 2", "Trebuchet MS", sans-serif;
+  touch-action: manipulation;
+  background:
+    linear-gradient(90deg, rgb(58 109 222 / .5) 50%, transparent 0) 0 0 / 48px 48px,
+    linear-gradient(rgb(58 109 222 / .5) 50%, transparent 0) 0 0 / 48px 48px,
+    #fff;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  min-height: 3.5rem;
+  padding: .3rem max(1rem, 4vw);
+  background: var(--bleu);
+  color: #fff;
+}
+h1 { margin-right: auto; font-size: 1.7rem; font-weight: 800; line-height: 1.1; }
+h2 { font-size: 1.3rem; font-weight: 800; line-height: 1.2; }
+
+/* Le bol : c'est là que tombent lettres et chiffres ; son bord sert de minuterie */
+#table { flex: 1 1 0; min-height: 190px; padding: .75rem; display: grid; place-items: center; }
+#bol { width: 100%; height: 100%; max-height: 30rem; position: relative; }
+.assiette { fill: #fff; stroke: var(--bleu); stroke-width: 5; }
+.rebord { fill: none; stroke: var(--creux); stroke-width: 20; }
+#chrono {
+  fill: none;
+  stroke: var(--basilic);
+  stroke-width: 20;
+  stroke-dasharray: 0 100;
+}
+#chrono.presse { stroke: var(--pate-bord); }
+.soupe { fill: var(--tomate); }
+.reflet { fill: none; stroke: #e8604c; stroke-width: 10; stroke-linecap: round; }
+#pates text {
+  fill: var(--pate);
+  stroke: var(--pate-bord);
+  stroke-width: 9;
+  paint-order: stroke;
+  stroke-linejoin: round;
+  font-weight: 800;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+#pates .objectif { fill: #fff; stroke: var(--bleu); }
+#pates .neuve { animation: plouf .35s ease-out; }
+@keyframes plouf { from { transform: translateY(-120px); opacity: 0; } }
+
+/* Le panneau */
+main {
+  background: #fff;
+  border-top: 5px solid var(--bleu);
+  padding: 1rem max(1rem, 4vw) max(1rem, env(safe-area-inset-bottom));
+}
+main > * + * { margin-top: .8rem; }
+.centre { text-align: center; text-wrap: balance; }
+.secondes { font-size: 2.2rem; font-weight: 800; line-height: 1; text-align: center; font-variant-numeric: tabular-nums; }
+.rangee { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.rangee.milieu { justify-content: center; }
+
+button, input, select { font: inherit; color: inherit; }
+button {
+  border: 2px solid var(--bleu);
+  border-radius: .7rem;
+  background: #fff;
+  min-height: 2.75rem;
+  padding: .3em .9em .2em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+button:hover { background: var(--creux); }
+button:focus-visible, input:focus-visible { outline: 4px solid #f0a800; outline-offset: 2px; }
+button:disabled { opacity: .45; cursor: default; }
+.gros {
+  border-color: var(--tomate);
+  background: var(--tomate);
+  color: #fff;
+  min-height: 3.4rem;
+  padding-inline: 1.6em;
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+.gros:hover { background: #b02513; }
+[aria-pressed="true"], [aria-pressed="true"]:hover { background: var(--bleu); color: #fff; }
+
+header button { color: var(--bleu); }
+
+/* La carte : les trois jeux */
+#carte { display: grid; gap: .6rem; }
+#carte button { text-align: left; padding: .5em 1em .4em; line-height: 1.2; }
+#carte b { display: block; font-size: 1.35rem; font-weight: 800; color: var(--tomate); }
+
+input[type="text"] {
+  min-width: 0;
+  flex: 1 1 9rem;
+  height: 2.75rem;
+  padding: .2em .7em 0;
+  border: 2px solid var(--bleu);
+  border-radius: .7rem;
+  background: #fff;
+}
+label.case { display: flex; gap: .6rem; align-items: center; min-height: 2.75rem; }
+label.case input { width: 1.4rem; height: 1.4rem; accent-color: var(--bleu); }
+
+/* Résultats */
+.categorie { padding-top: .7rem; border-top: 2px solid var(--creux); }
+.categorie p { font-weight: 500; }
+.jetons { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .4rem; }
+.jetons b { font-weight: 800; }
+.jetons .marque { background: var(--basilic); border-color: var(--basilic); color: #fff; }
+.en-jeu { columns: 2; padding: 0; list-style: none; font-size: 1.2rem; }
+.solution { padding: 0; list-style: none; text-align: center; font-size: 1.35rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.mots { text-align: center; font-size: 1.5rem; font-weight: 800; color: var(--tomate); text-wrap: balance; }
+
+@media (min-width: 700px) {
+  body { display: grid; grid-template: auto 1fr / 1fr minmax(22rem, 32rem); height: 100dvh; }
+  header { grid-column: 1 / -1; }
+  #table { min-height: 0; }
+  main { border-top: 0; border-left: 5px solid var(--bleu); overflow-y: auto; }
+}
+@media (max-width: 699px) {
+  /* longues listes : le bol reste visible, le panneau défile sous lui */
+  #table { flex: 1 0 34dvh; height: 34dvh; min-height: 190px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #pates .neuve { animation: none; }
+}
